@@ -1,0 +1,234 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+
+    /* FUTUREFOLD palette */
+    --color-future-bg: #03040a;
+    --color-future-navy: #07111f;
+    --color-future-cyan: #5de5f9;
+    --color-future-violet: #8b5cf6;
+    --color-future-gold: #f4c76b;
+    --color-future-white: #f3f7ff;
+    --color-future-muted: #9aa6b5;
+
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Dark-first product palette. */
+:root,
+.dark {
+    --background: #03040a;
+    --foreground: #f3f7ff;
+    --card: #05070e;
+    --card-foreground: #f3f7ff;
+    --popover: #070b14;
+    --popover-foreground: #f3f7ff;
+    --primary: #f3f7ff;
+    --primary-foreground: #03040a;
+    --secondary: #0b1220;
+    --secondary-foreground: #f3f7ff;
+    --muted: #0a101c;
+    --muted-foreground: #9aa6b5;
+    --accent: #0d1524;
+    --accent-foreground: #f3f7ff;
+    --destructive: #e5484d;
+    --border: rgb(255 255 255 / 8%);
+    --input: rgb(255 255 255 / 12%);
+    --ring: #5de5f9;
+    --chart-1: #5de5f9;
+    --chart-2: #8b5cf6;
+    --chart-3: #f4c76b;
+    --chart-4: #7fa8f8;
+    --chart-5: #66738a;
+    --radius: 0.55rem;
+    --sidebar: #05070e;
+    --sidebar-foreground: #f3f7ff;
+    --sidebar-primary: #5de5f9;
+    --sidebar-primary-foreground: #03040a;
+    --sidebar-accent: #0d1524;
+    --sidebar-accent-foreground: #f3f7ff;
+    --sidebar-border: rgb(255 255 255 / 8%);
+    --sidebar-ring: #5de5f9;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground;
+        overflow-x: clip;
+    }
+    html {
+        @apply font-sans;
+        scroll-behavior: smooth;
+    }
+    ::selection {
+        background: rgb(93 229 249 / 25%);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* FUTUREFOLD staged entrance                                          */
+/* ------------------------------------------------------------------ */
+
+@keyframes ff-fade-up {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes ff-fade-down {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes ff-line-up {
+    from {
+        transform: translate3d(0, 112%, 0);
+    }
+    to {
+        transform: none;
+    }
+}
+
+@keyframes ff-dot-pulse {
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgb(93 229 249 / 45%);
+    }
+    50% {
+        opacity: 0.65;
+        box-shadow: 0 0 0 5px rgb(93 229 249 / 0%);
+    }
+}
+
+.ff-in {
+    opacity: 0;
+    animation: ff-fade-up 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.ff-in-down {
+    animation-name: ff-fade-down;
+}
+
+.ff-line {
+    display: block;
+    transform: translate3d(0, 112%, 0);
+    animation: ff-line-up 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.ff-d1 {
+    animation-delay: 0.05s;
+}
+.ff-d2 {
+    animation-delay: 0.16s;
+}
+.ff-d3 {
+    animation-delay: 0.28s;
+}
+.ff-d4 {
+    animation-delay: 0.42s;
+}
+.ff-d5 {
+    animation-delay: 0.58s;
+}
+.ff-d6 {
+    animation-delay: 0.74s;
+}
+.ff-d7 {
+    animation-delay: 0.92s;
+}
+.ff-d8 {
+    animation-delay: 1.08s;
+}
+
+.ff-dot {
+    animation: ff-dot-pulse 2.4s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/* WebGL fallback: a calm CSS-only river of time                       */
+/* ------------------------------------------------------------------ */
+
+.ff-fallback {
+    background:
+        radial-gradient(38% 26% at 47% 42%, rgb(244 199 107 / 5%), transparent 70%),
+        radial-gradient(120% 90% at 50% 108%, rgb(93 229 249 / 10%), transparent 55%),
+        radial-gradient(60% 45% at 28% 76%, rgb(139 92 246 / 8%), transparent 62%),
+        radial-gradient(52% 42% at 74% 62%, rgb(139 92 246 / 6%), transparent 66%),
+        linear-gradient(to top, #07111f 0%, #03040a 72%);
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion: preserve design, remove movement                    */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .ff-in,
+    .ff-line,
+    .ff-dot {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
